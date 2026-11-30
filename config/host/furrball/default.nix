@@ -32,11 +32,6 @@ in
     };
 
     looniversity = {
-      admin = {
-        mongodb = enabled;
-        postgresql = enabled;
-      };
-
       deploy = {
         nixos-anywhere = enabled;
       };

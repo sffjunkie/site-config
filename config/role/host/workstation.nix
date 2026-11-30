@@ -8,7 +8,7 @@ let
   cfg = config.looniversity.role.workstation;
 
   inherit (lib) mkEnableOption mkIf;
-  inherit (lib.looniversity) enabled;
+  inherit (lib.looniversity) disabled enabled;
 in
 {
   options.looniversity.role.workstation = {
@@ -20,7 +20,8 @@ in
       admin = {
         mqtt = enabled;
         mqttx = enabled;
-        mongodb = enabled;
+        mongodb = disabled;
+        postgresql = disabled;
       };
 
       device = {
@@ -84,7 +85,7 @@ in
 
     environment.systemPackages = [
       pkgs.deploy-rs
-      pkgs.pinentry-gtk2
+      pkgs.pinentry-gnome3
       pkgs.d-spy
     ];
 
