@@ -27,8 +27,7 @@ in
 
     services.netbox = {
       enable = true;
-      port = netboxPort;
-      listenAddress = "0.0.0.0";
+      bind = "0.0.0.0:${toString netboxPort}";
       package = pkgs.netbox;
       secretKeyFile = config.sops.secrets."netbox/secret_key".path;
       apiTokenPeppersFile = config.sops.secrets."netbox/api_token_pepper".path;
