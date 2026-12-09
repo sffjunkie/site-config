@@ -21,7 +21,7 @@ in
     enable = mkEnableOption "garage";
 
     dataDir = mkOption {
-      default = [ "/var/lib/minio/data" ];
+      default = [ "/var/lib/garage/data" ];
       type = types.listOf (types.either types.path types.str);
       description = lib.mdDoc "The list of data directories or nodes for storing the objects. Use one path for regular operation and the minimum of 4 endpoints for Erasure Code mode.";
     };
@@ -29,31 +29,31 @@ in
 
   config = mkIf cfg.enable {
     sops.secrets = {
-      "minio/root_user" = {
-        owner = config.users.users.minio.name;
+      "garage/root_user" = {
+        owner = config.users.users.garage.name;
         sopsFile = config.site.paths.secrets.site.service;
       };
-      "minio/root_password" = {
-        owner = config.users.users.minio.name;
+      "garage/root_password" = {
+        owner = config.users.users.garage.name;
         sopsFile = config.site.paths.secrets.site.service;
       };
     };
 
-    sops.templates."minio_env_file" = {
+    sops.templates."garage_env_file" = {
       content = ''
-        MINIO_ROOT_USER=${config.sops.placeholder."minio/root_user"}
-        MINIO_ROOT_PASSWORD=${config.sops.placeholder."minio/root_password"}
+        MINIO_ROOT_USER=${config.sops.placeholder."garage/root_user"}
+        MINIO_ROOT_PASSWORD=${config.sops.placeholder."garage/root_password"}
       '';
-      owner = config.users.users.minio.name;
+      owner = config.users.users.garage.name;
     };
 
-    services.minio = {
-      inherit (config.looniversity.storage.minio) dataDir;
+    services.garage = {
+      inherit (config.looniversity.storage.garage) dataDir;
 
       enable = true;
       listenAddress = ":${toString listenPort}";
       consoleAddress = ":${toString consolePort}";
-      rootCredentialsFile = config.sops.templates."minio_env_file".path;
+      rootCredentialsFile = config.sops.templates."garage_env_file".path;
     };
 
     networking.firewall.allowedTCPPorts = [
