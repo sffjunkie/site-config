@@ -101,7 +101,6 @@
 
         inputs.catppuccin.nixosModules.catppuccin
         inputs.disko.nixosModules.disko
-        inputs.nurpkgs.modules.nixos.default
 
         inputs.site-secrets.nixosModules.default
         inputs.site-secrets.nixosModules.api_key
