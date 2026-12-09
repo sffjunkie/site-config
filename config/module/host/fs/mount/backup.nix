@@ -20,9 +20,10 @@ in
       device = "${lanIpv4}:/tank0/backup";
       fsType = "nfs";
       options = [
-        "x-systemd.automount"
-        "x-systemd.requires=network-online.target"
+        "_netdev"
         "noauto"
+        "x-systemd.automount"
+        "x-systemd.device-timeout=10s"
       ];
     };
   };
