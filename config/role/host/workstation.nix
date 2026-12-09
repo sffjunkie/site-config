@@ -40,7 +40,7 @@ in
       };
 
       storage = {
-        minio-client = enabled;
+        minio-client = disabled;
       };
 
       media = {
