@@ -5,6 +5,7 @@
 formatter.generate "desktop-match" {
   match = {
     defs = {
+      bioshock = [ { appid = "steam_app_409710"; } ];
       brave = [
         {
           appid = "brave-browser";
@@ -42,6 +43,7 @@ formatter.generate "desktop-match" {
         }
       ];
       steam = [ { appid = "steamwebhelper"; } ];
+      steam_app = [ { appid = "steam_app_\d+"; } ];
       vscode = [
         { appid = "code"; }
         { appid = "code-url-handler"; }

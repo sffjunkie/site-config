@@ -35,9 +35,22 @@ formatter.generate "desktop-group" {
         layout = "monadtall";
       }
       {
+        name = "GAME";
+        layout = "max";
+        matches = [
+          "bioshock"
+          "darksouls"
+          "darksoulsII"
+          "eldenring"
+        ];
+      }
+      {
         name = "MISC";
         layout = "max";
-        matches = [ "qtcreator" ];
+        matches = [
+          "qtcreator"
+          "steam"
+        ];
       }
     ];
   };
