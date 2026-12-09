@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.looniversity.service.nextcloud;
+  pgPackage = lib.looniversity.network.serviceServiceHandlerPackage config "postgresql";
 
   inherit (lib)
     mkEnableOption
@@ -19,6 +20,8 @@ in
   };
 
   config = mkIf cfg.enable {
+    services.postgresql.package = lib.mkForce pgPackage;
+
     services.nextcloud = {
       enable = true;
       package = pkgs.nextcloud31;

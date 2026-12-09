@@ -6,6 +6,7 @@
 let
   cfg = config.looniversity.service.immich;
   postgresqlHost = lib.looniversity.network.serviceHandlerHost config "postgresql";
+  pgPackage = lib.looniversity.network.serviceServiceHandlerPackage config "postgresql";
   inherit (lib) mkEnableOption mkIf;
   inherit (lib.looniversity) enabled;
 in
@@ -20,6 +21,8 @@ in
         DB_PASSWORD=${config.sops.placeholder."immich/db_password"}
       '';
     };
+
+    services.postgresql.package = lib.mkForce pgPackage;
 
     services.immich = {
       enable = true;

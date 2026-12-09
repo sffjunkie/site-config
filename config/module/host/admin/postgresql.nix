@@ -17,7 +17,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    services.postgresql.package = pgPackage;
+    services.postgresql.package = lib.mkForce pgPackage;
 
     services.pgadmin = {
       enable = true;

@@ -9,6 +9,7 @@ let
   git_fqdn = lib.looniversity.network.serviceFQDN config "git";
   http_port = lib.looniversity.network.serviceHandlerMainPort config "forgejo";
   postgresql_fqdn = lib.looniversity.network.serviceHandlerFQDN config "postgresql";
+  pgPackage = lib.looniversity.network.serviceServiceHandlerPackage config "postgresql";
 
   inherit (lib) mkEnableOption mkIf;
 in
@@ -18,6 +19,8 @@ in
   };
 
   config = mkIf cfg.enable {
+    services.postgresql.package = lib.mkForce pgPackage;
+
     services.forgejo = {
       enable = true;
       lfs.enable = true;

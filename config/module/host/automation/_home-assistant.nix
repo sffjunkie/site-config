@@ -6,6 +6,7 @@
 let
   cfg = config.looniversity.automation.home-assistant;
   postgresqlHost = lib.looniversity.network.serviceHandlerHost config "postgresql";
+  pgPackage = lib.looniversity.network.serviceServiceHandlerPackage config "postgresql";
 
   inherit (lib) mkEnableOption mkIf;
 in
@@ -26,6 +27,8 @@ in
     looniversity.db.postgresql.hostDatabases = {
       "${postgresqlHost}" = [ "homeassistant" ];
     };
+
+    services.postgresql.package = lib.mkForce pgPackage;
 
     services.home-assistant = {
       enable = true;
