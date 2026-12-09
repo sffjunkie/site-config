@@ -24,6 +24,7 @@
 
     import-tree = {
       url = "github:vic/import-tree";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-vscode-extensions = {
@@ -31,7 +32,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-auth.url = "github:numtide/nix-auth";
+    nix-auth = {
+      url = "github:numtide/nix-auth";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nix-index = {
       url = "github:nix-community/nix-index";
