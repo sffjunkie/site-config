@@ -174,7 +174,7 @@ in
         discord = enabled;
         foliate = enabled;
         gimp = enabled;
-        gittyup = enabled;
+        gittyup = disabled; # build failure
         gnomeApps = enabled;
         gns3 = disabled;
         gramps = enabled;
