@@ -158,6 +158,6 @@ in
 
     sops.secrets."openldap/root_pw".owner = "openldap";
 
-    networking.firewall.interfaces.allowedTCPPorts = [ 389 ];
+    networking.firewall.allowedTCPPorts = [ 389 ];
   };
 }
