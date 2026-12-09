@@ -15,7 +15,7 @@ in
 
   config = mkIf cfg.enable {
     home.packages = [
-      pkgs.sweethome3d.application
+      pkgs.sweethome3d
     ];
   };
 }
